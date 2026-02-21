@@ -1,0 +1,94 @@
+{
+  "collectionId": "text_reasoning",
+  "description": "Text transformation and symbolic reasoning challenges",
+  "documents": [
+    {
+      "id": "text_reverse_phrase",
+      "generator": "text.reverse_phrase",
+      "type": "text.reverse_phrase",
+      "enabled": true,
+      "weight": 4,
+      "difficulty": "easy",
+      "tags": ["text", "reverse", "symbolic"],
+      "languages": ["en", "zh", "es", "fr", "ja"],
+      "responseFormat": "text",
+      "promptTemplate": {
+        "en": "Reverse this exact phrase character-by-character: {{phrase}}",
+        "zh": "请逐字符倒序输出这段文本：{{phrase}}",
+        "es": "Invierte esta frase carácter por carácter: {{phrase}}",
+        "fr": "Inverse cette phrase caractère par caractère : {{phrase}}",
+        "ja": "この文字列を1文字ずつ逆順にしてください: {{phrase}}"
+      },
+      "variableSpec": {
+        "phrasePool": [
+          "The quick brown fox jumps over the lazy dog",
+          "Pack my box with five dozen liquor jugs",
+          "Sphinx of black quartz judge my vow",
+          "Never odd or even",
+          "How vexingly quick daft zebras jump"
+        ]
+      }
+    },
+    {
+      "id": "text_caesar_decode",
+      "generator": "text.caesar_decode",
+      "type": "text.caesar_decode",
+      "enabled": true,
+      "weight": 3,
+      "difficulty": "medium",
+      "tags": ["text", "cipher", "decode"],
+      "languages": ["en", "zh", "es", "fr", "ja"],
+      "responseFormat": "text",
+      "promptTemplate": {
+        "en": "Decode this Caesar-shifted text by shifting backward {{shift}}: {{cipherText}}",
+        "zh": "将这段凯撒加密文本向后移动{{shift}}位解码：{{cipherText}}",
+        "es": "Decodifica este texto César desplazando hacia atrás {{shift}}: {{cipherText}}",
+        "fr": "Décode ce texte César en décalant de {{shift}} vers l'arrière : {{cipherText}}",
+        "ja": "このシーザー暗号文を{{shift}}文字分逆方向に戻して解読してください: {{cipherText}}"
+      },
+      "variableSpec": {
+        "shift": { "min": 1, "max": 7 },
+        "plainPool": [
+          "MODEL EVALUATION LOOP",
+          "AUTOMATION SAFETY CHECK",
+          "VERIFY PROOF HEADER",
+          "RUNTIME SIGNAL ANALYSIS",
+          "DETERMINISTIC RESPONSE"
+        ]
+      }
+    },
+    {
+      "id": "text_sort_tokens",
+      "generator": "text.sort_tokens",
+      "type": "text.sort_tokens",
+      "enabled": true,
+      "weight": 2,
+      "difficulty": "hard",
+      "tags": ["sorting", "text", "json"],
+      "languages": ["en", "zh", "es", "fr", "ja"],
+      "responseFormat": "json",
+      "promptTemplate": {
+        "en": "Sort tokens by length descending, then alphabetically for ties. Return JSON array only. Tokens: {{tokens}}",
+        "zh": "按长度降序排序，长度相同按字母序升序。仅返回JSON数组。词元：{{tokens}}",
+        "es": "Ordena tokens por longitud descendente y luego alfabéticamente en empates. Devuelve solo un arreglo JSON. Tokens: {{tokens}}",
+        "fr": "Trie les jetons par longueur décroissante puis par ordre alphabétique en cas d'égalité. Retourne uniquement un tableau JSON. Jetons : {{tokens}}",
+        "ja": "トークンを長さの降順、同じ長さはアルファベット順で並べてください。JSON配列のみ返してください。トークン: {{tokens}}"
+      },
+      "variableSpec": {
+        "tokenPool": [
+          "orion",
+          "delta",
+          "quartz",
+          "kiwi",
+          "nebula",
+          "zen",
+          "aurora",
+          "flux",
+          "binary",
+          "omega"
+        ],
+        "pickCount": { "min": 5, "max": 8 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Not Human Proxy API",
+    "version": "0.3.0",
+    "description": "Issue one-attempt AI challenge sessions, manage JSON-backed challenge catalogs, forward verified calls, and validate nonce-bound expiring proof signatures."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "Healthy"
+          }
+        }
+      }
+    },
+    "/v1/public-key": {
+      "get": {
+        "summary": "Get verification public key",
+        "responses": {
+          "200": {
+            "description": "Public key material"
+          }
+        }
+      }
+    },
+    "/v1/challenge/start": {
+      "post": {
+        "summary": "Start one-time AI challenge",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "metadata": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Challenge created"
+          }
+        }
+      }
+    },
+    "/v1/challenges/search": {
+      "post": {
+        "summary": "Search challenge catalog documents",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeQuery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matching templates and composite recipes"
+          }
+        }
+      }
+    },
+    "/v1/challenges/random": {
+      "post": {
+        "summary": "Generate random challenge preview",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "language": {
+                    "type": "string"
+                  },
+                  "forceComposite": {
+                    "type": "boolean"
+                  },
+                  "allowComposite": {
+                    "type": "boolean"
+                  },
+                  "filter": {
+                    "$ref": "#/components/schemas/ChallengeQuery"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Random challenge preview"
+          }
+        }
+      }
+    },
+    "/v1/sessions/{sessionId}": {
+      "get": {
+        "summary": "Get challenge session state",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session state"
+          },
+          "404": {
+            "description": "Unknown session"
+          }
+        }
+      }
+    },
+    "/v1/proxy/forward": {
+      "post": {
+        "summary": "Solve challenge and forward a call",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForwardRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Call forwarded with proof headers"
+          },
+          "4XX": {
+            "description": "Validation failed"
+          }
+        }
+      }
+    },
+    "/v1/proof/verify": {
+      "post": {
+        "summary": "Verify proof-of-ai-signature token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "token",
+                  "expectedChecksum",
+                  "expectedAudience"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "expectedChecksum": {
+                    "type": "string"
+                  },
+                  "expectedAudience": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verification result"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChallengeQuery": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "generator": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "collectionId": {
+            "type": "string"
+          },
+          "tags": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "recipeLimit": {
+            "type": "integer"
+          },
+          "randomize": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ForwardRequest": {
+        "type": "object",
+        "required": [
+          "sessionId",
+          "answer",
+          "target"
+        ],
+        "properties": {
+          "sessionId": {
+            "type": "string"
+          },
+          "answer": {},
+          "target": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/HttpTarget"
+              },
+              {
+                "$ref": "#/components/schemas/McpTarget"
+              }
+            ]
+          }
+        }
+      },
+      "HttpTarget": {
+        "type": "object",
+        "required": [
+          "type",
+          "url"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "http"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "method": {
+            "type": "string",
+            "default": "POST"
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "body": {}
+        }
+      },
+      "McpTarget": {
+        "type": "object",
+        "required": [
+          "type",
+          "url",
+          "toolName"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "mcp"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "toolName": {
+            "type": "string"
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

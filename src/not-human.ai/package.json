@@ -1,0 +1,17 @@
+{
+  "name": "not-human-proxy",
+  "version": "0.3.0",
+  "description": "Proof-of-AI proxy with OpenAPI + MCP interfaces",
+  "type": "module",
+  "main": "src/http-server.js",
+  "scripts": {
+    "start": "node src/http-server.js",
+    "start:http": "node src/http-server.js",
+    "start:mcp": "node src/mcp-server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

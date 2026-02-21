@@ -1,0 +1,72 @@
+{
+  "collectionId": "math_logic",
+  "description": "Math and sequence challenges",
+  "documents": [
+    {
+      "id": "math_square_factorial",
+      "generator": "math.square_factorial",
+      "type": "math.square_factorial",
+      "enabled": true,
+      "weight": 5,
+      "difficulty": "medium",
+      "tags": ["math", "factorial", "speed"],
+      "languages": ["en", "zh", "es", "fr", "ja"],
+      "responseFormat": "number",
+      "promptTemplate": {
+        "en": "Compute factorial of {{n}} squared. Return digits only.",
+        "zh": "计算{{n}}的平方的阶乘。只返回数字。",
+        "es": "Calcula el factorial del cuadrado de {{n}}. Devuelve solo dígitos.",
+        "fr": "Calcule la factorielle du carré de {{n}}. Renvoie uniquement des chiffres.",
+        "ja": "{{n}}の二乗の階乗を計算してください。数字のみ返してください。"
+      },
+      "variableSpec": {
+        "n": { "min": 2, "max": 8 }
+      }
+    },
+    {
+      "id": "math_mod_expression",
+      "generator": "math.mod_expression",
+      "type": "math.mod_expression",
+      "enabled": true,
+      "weight": 4,
+      "difficulty": "medium",
+      "tags": ["math", "mod", "arithmetic"],
+      "languages": ["en", "zh", "es", "fr", "ja"],
+      "responseFormat": "number",
+      "promptTemplate": {
+        "en": "Evaluate ({{a}} * {{b}} + {{c}}) mod {{m}}. Return digits only.",
+        "zh": "计算({{a}} * {{b}} + {{c}}) mod {{m}}。只返回数字。",
+        "es": "Evalúa ({{a}} * {{b}} + {{c}}) mod {{m}}. Devuelve solo dígitos.",
+        "fr": "Évalue ({{a}} * {{b}} + {{c}}) mod {{m}}. Renvoie uniquement des chiffres.",
+        "ja": "({{a}} * {{b}} + {{c}}) mod {{m}} を計算し、数字のみ返してください。"
+      },
+      "variableSpec": {
+        "a": { "min": 11, "max": 97 },
+        "b": { "min": 7, "max": 89 },
+        "c": { "min": 3, "max": 211 },
+        "m": { "min": 11, "max": 101 }
+      }
+    },
+    {
+      "id": "logic_sequence_next",
+      "generator": "logic.sequence_next",
+      "type": "logic.sequence_next",
+      "enabled": true,
+      "weight": 3,
+      "difficulty": "medium",
+      "tags": ["logic", "sequence", "pattern"],
+      "languages": ["en", "zh", "es", "fr", "ja"],
+      "responseFormat": "number",
+      "promptTemplate": {
+        "en": "Find the next number in this sequence: {{sequence}}",
+        "zh": "找出这个序列的下一个数字：{{sequence}}",
+        "es": "Encuentra el siguiente número en esta secuencia: {{sequence}}",
+        "fr": "Trouve le nombre suivant dans cette suite : {{sequence}}",
+        "ja": "次の数列の次の値を求めてください: {{sequence}}"
+      },
+      "variableSpec": {
+        "length": { "min": 5, "max": 7 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "collectionId": "composite_recipes",
+  "description": "Composite challenge recipes combining multiple checks",
+  "documents": [
+    {
+      "id": "composite_multimodal_bundle",
+      "generator": "composite.bundle",
+      "type": "composite.bundle",
+      "enabled": true,
+      "weight": 3,
+      "difficulty": "hard",
+      "tags": ["composite", "multi_step", "json_response"],
+      "languages": ["en", "zh", "es", "fr", "ja"],
+      "responseFormat": "json",
+      "promptTemplate": {
+        "en": "Solve all sub-challenges quickly and return one JSON object with exact keys and answers.",
+        "zh": "请快速完成所有子挑战，并返回一个包含精确键和值的JSON对象。",
+        "es": "Resuelve todos los subdesafíos rápidamente y devuelve un único objeto JSON con claves y respuestas exactas.",
+        "fr": "Résous rapidement tous les sous-défis et retourne un seul objet JSON avec les clés et réponses exactes.",
+        "ja": "すべてのサブチャレンジを素早く解き、正確なキーと回答を持つ単一のJSONオブジェクトを返してください。"
+      },
+      "variableSpec": {
+        "partCount": { "min": 2, "max": 4 }
+      }
+    }
+  ]
+}
